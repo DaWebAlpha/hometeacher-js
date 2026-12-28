@@ -7,6 +7,7 @@ const sendResponse = (
         statusCode = HTTP_STATUS.OK,
         view,
         data = {},
+        jsonData = {}
 
     } = {}
 ) => {
@@ -16,7 +17,7 @@ const sendResponse = (
     if(wantsJson || !view || !hasViewEngine){
         return response.status(statusCode).json({
             ...data,
-
+            ...jsonData,
         })
     }
     return response.render(view, {...data});
