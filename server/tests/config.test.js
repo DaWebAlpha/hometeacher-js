@@ -22,6 +22,7 @@ const loadConfigWithEnv = (envOverrides) => {
         cwd,
         env: { ...process.env, ...envOverrides },
         encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
     });
     const lastLine = output.trim().split(/\r?\n/).pop();
     return JSON.parse(lastLine);

@@ -14,7 +14,7 @@ import { config } from "../config/index.js";
  * The four-parameter signature is required for Express to recognize this
  * function as an error-handling middleware.
  *
- * @param {Error & { isOperational?: boolean, code?: string, statusCode?: number }} error - Thrown or forwarded error.
+ * @param {Error & { isOperational?: boolean, code?: string, statusCode?: number, details?: object | null }} error - Thrown or forwarded error.
  * @param {import("express").Request} request - Incoming Express request.
  * @param {import("express").Response} response - Express response object.
  * @param {import("express").NextFunction} next - Express continuation callback.
@@ -30,6 +30,9 @@ const errorHandlerMiddleware = (error, request, response, next) => {
     const code = isOperational ? (error.code || "INTERNAL_SERVER_ERROR") : "INTERNAL_SERVER_ERROR";
     const statusCode = isOperational && error.statusCode ? error.statusCode : HTTP_STATUS.INTERNAL_SERVER_ERROR;
     const message = isOperational ? error.message : "Something went wrong";
+    const details = isOperational && error.details !== null && error.details !== undefined
+        ? error.details
+        : undefined;
 
     return sendResponse(
         request,
@@ -40,6 +43,7 @@ const errorHandlerMiddleware = (error, request, response, next) => {
             data: {
                 message,
                 code,
+                ...(details !== undefined && { details }),
             },
             jsonData: {
                 success: false,

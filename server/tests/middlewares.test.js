@@ -104,15 +104,16 @@ describe("errorHandlerMiddleware", () => {
         assert.equal(result.type, null);
     });
 
-    it("returns status, code, and message for operational errors", () => {
+    it("returns status, code, message, and optional details for operational errors", () => {
         const { req, res, result } = createMockHttp();
-        const err = new BadRequestError({ message: "Invalid email" });
+        const err = new BadRequestError({ message: "Invalid email", details: { field: "email" } });
 
         errorHandlerMiddleware(err, req, res, () => {});
 
         assert.equal(result.status, HTTP_STATUS.BAD_REQUEST);
         assert.equal(result.body.code, "BAD_REQUEST_ERROR");
         assert.equal(result.body.message, "Invalid email");
+        assert.deepEqual(result.body.details, { field: "email" });
         assert.equal(result.body.success, false);
         assert.equal(typeof result.body.stack, "string");
     });
@@ -161,6 +162,7 @@ describe("errorHandlerMiddleware", () => {
             cwd,
             env: { ...process.env, NODE_ENV: "production" },
             encoding: "utf8",
+            stdio: ["ignore", "pipe", "pipe"],
         });
         const payload = JSON.parse(output.trim().split(/\r?\n/).pop());
         assert.equal("stack" in payload, false);
