@@ -4,7 +4,7 @@
   "description": "Core Node.js & Express API service for HomeTeacher—a two-sided EdTech marketplace connecting parents with vetted home tutors, managing authentication, tutor onboarding, and session bookings.",
   "main": "./server/src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "dev": "nodemon ./server/src/server.js",
     "start": "node ./server/src/server.js"
   },
@@ -26,10 +26,12 @@
   },
   "homepage": "https://github.com/DaWebAlpha/hometeacher-js#readme",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "express": "^5.3.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }
