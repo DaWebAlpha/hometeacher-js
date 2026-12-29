@@ -26,7 +26,7 @@ const notFoundMiddleware = (request, response, next) => {
         statusCode,
         view: "pages/404",
         data: {
-            title: `${statusCode} ${code}`,
+            title: `${code}`,
             message,
             code,
             path,
