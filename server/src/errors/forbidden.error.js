@@ -5,11 +5,13 @@ class ForbiddenError extends AppError{
     constructor({
         message = "Forbidden Error",
         code = "FORBIDDEN_ERROR",
+        details = null
     } = {}){
         super({
             message,
             code,
-            statusCode: HTTP_STATUS.FORBIDDEN
+            statusCode: HTTP_STATUS.FORBIDDEN,
+            details
         })
     }
 }

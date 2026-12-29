@@ -9,7 +9,8 @@ class UnauthenticatedError extends AppError{
         super({
             message,
             code,
-            statusCode: HTTP_STATUS.UNAUTHENTICATED
+            statusCode: HTTP_STATUS.UNAUTHENTICATED,
+            details,
         })
     }
 }

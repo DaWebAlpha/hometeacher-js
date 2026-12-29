@@ -5,11 +5,13 @@ class ConflictError extends AppError{
     constructor({
         message = "Conflict Error",
         code = "CONFLICT_ERROR",
+        details = null
     } = {}){
         super({
             message,
             code,
-            statusCode: HTTP_STATUS.CONFLICT
+            statusCode: HTTP_STATUS.CONFLICT,
+            details
         })
     }
 }

@@ -5,11 +5,13 @@ class InternalServerError extends AppError{
     constructor({
         message = "Internal Server Error",
         code = "INTERNAL_SERVER_ERROR",
+        details = null
     } = {}){
         super({
             message,
             code,
             statusCode: HTTP_STATUS.INTERNAL_SERVER_ERROR,
+            details,
         })
     }
 }
