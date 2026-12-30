@@ -2,13 +2,14 @@
  * @file Centralized, immutable runtime configuration loaded from environment variables.
  */
 import dotenv from "dotenv";
-import { toNumber, validator } from "../utils/index.js";
+import { toNumber, validator, stringNormalizer } from "../utils/index.js";
 
 dotenv.config();
 
 const {
     PORT,
-    NODE_ENV
+    NODE_ENV,
+    LOG_DIRECTORY,
 } = process.env;
 
 const nodeEnv = validator(
@@ -22,13 +23,14 @@ const nodeEnv = validator(
  * Validated application configuration.
  * Frozen at startup to prevent accidental runtime mutation.
  *
- * @type {Readonly<{ port: number, nodeEnv: string, isDevelopment: boolean, isProduction: boolean }>}
+ * @type {Readonly<{ port: number, nodeEnv: string, isDevelopment: boolean, isProduction: boolean, logDirectory: string }>}
  */
 const config = Object.freeze({
     port: toNumber(PORT, 5300),
     nodeEnv,
     isDevelopment: nodeEnv === "development",
     isProduction: nodeEnv === "production",
+    logDirectory: stringNormalizer(LOG_DIRECTORY, "logs"),
 });
 
 export { config };
