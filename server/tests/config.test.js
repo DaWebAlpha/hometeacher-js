@@ -35,30 +35,33 @@ describe("config", () => {
     });
 
     it("parses valid PORT and production NODE_ENV values", () => {
-        const cfg = loadConfigWithEnv({ PORT: "8080", NODE_ENV: "PRODUCTION" });
+        const cfg = loadConfigWithEnv({ PORT: "8080", NODE_ENV: "PRODUCTION", LOG_DIRECTORY: "LOGS" });
         assert.deepEqual(cfg, {
             port: 8080,
             nodeEnv: "production",
             isDevelopment: false,
             isProduction: true,
+            logDirectory: "logs",
         });
     });
 
     it("falls back to default port and development mode for blank values", () => {
-        const cfg = loadConfigWithEnv({ PORT: "   ", NODE_ENV: "" });
+        const cfg = loadConfigWithEnv({ PORT: "   ", NODE_ENV: "", LOG_DIRECTORY: "   " });
         assert.deepEqual(cfg, {
             port: 5300,
             nodeEnv: "development",
             isDevelopment: true,
             isProduction: false,
+            logDirectory: "logs",
         });
     });
 
     it("sets both environment flags to false when NODE_ENV is test", () => {
-        const cfg = loadConfigWithEnv({ PORT: "5300", NODE_ENV: "test" });
+        const cfg = loadConfigWithEnv({ PORT: "5300", NODE_ENV: "test", LOG_DIRECTORY: "" });
         assert.equal(cfg.nodeEnv, "test");
         assert.equal(cfg.isDevelopment, false);
         assert.equal(cfg.isProduction, false);
+        assert.equal(cfg.logDirectory, "logs");
     });
 
     it("fails fast when NODE_ENV is invalid", () => {
