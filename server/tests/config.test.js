@@ -35,33 +35,51 @@ describe("config", () => {
     });
 
     it("parses valid PORT and production NODE_ENV values", () => {
-        const cfg = loadConfigWithEnv({ PORT: "8080", NODE_ENV: "PRODUCTION", LOG_DIRECTORY: "LOGS" });
+        const cfg = loadConfigWithEnv({
+            PORT: "8080",
+            NODE_ENV: "PRODUCTION",
+            LOG_DIRECTORY: "LOGS",
+            SERVICE: "HOMETEACHER",
+        });
         assert.deepEqual(cfg, {
             port: 8080,
             nodeEnv: "production",
             isDevelopment: false,
             isProduction: true,
             logDirectory: "logs",
+            service: "hometeacher",
         });
     });
 
     it("falls back to default port and development mode for blank values", () => {
-        const cfg = loadConfigWithEnv({ PORT: "   ", NODE_ENV: "", LOG_DIRECTORY: "   " });
+        const cfg = loadConfigWithEnv({
+            PORT: "   ",
+            NODE_ENV: "",
+            LOG_DIRECTORY: "   ",
+            SERVICE: "  ",
+        });
         assert.deepEqual(cfg, {
             port: 5300,
             nodeEnv: "development",
             isDevelopment: true,
             isProduction: false,
             logDirectory: "logs",
+            service: "hometeacher",
         });
     });
 
     it("sets both environment flags to false when NODE_ENV is test", () => {
-        const cfg = loadConfigWithEnv({ PORT: "5300", NODE_ENV: "test", LOG_DIRECTORY: "" });
+        const cfg = loadConfigWithEnv({
+            PORT: "5300",
+            NODE_ENV: "test",
+            LOG_DIRECTORY: "",
+            SERVICE: "",
+        });
         assert.equal(cfg.nodeEnv, "test");
         assert.equal(cfg.isDevelopment, false);
         assert.equal(cfg.isProduction, false);
         assert.equal(cfg.logDirectory, "logs");
+        assert.equal(cfg.service, "hometeacher");
     });
 
     it("fails fast when NODE_ENV is invalid", () => {

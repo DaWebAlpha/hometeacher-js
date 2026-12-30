@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
 import { HTTP_STATUS } from "../src/constants/index.js";
-import { sendResponse, toNumber, validator } from "../src/utils/index.js";
+import { sendResponse, toNumber, validator, stringNormalizer } from "../src/utils/index.js";
 
 /**
  * Creates a lightweight Express-compatible request and response pair for
@@ -70,6 +70,14 @@ describe("toNumber", () => {
     });
 });
 
+describe("stringNormalizer", () => {
+    it("normalizes strings and if string is missing provides a fallback", () => {
+        assert.equal(stringNormalizer("LOGS", "logs"), "logs");
+        assert.equal(stringNormalizer(null, "LOGS"), "logs");
+        assert.equal(stringNormalizer("   ", "fallback"), "fallback");
+        assert.equal(stringNormalizer(123, "fallback"), "fallback");
+    })
+})
 describe("validator", () => {
     it("normalizes and matches allowed values case-insensitively", () => {
         assert.equal(

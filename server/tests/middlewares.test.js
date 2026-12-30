@@ -64,7 +64,7 @@ describe("notFoundMiddleware", () => {
         assert.equal(result.type, "json");
         assert.equal(result.status, HTTP_STATUS.NOT_FOUND);
         assert.deepEqual(result.body, {
-            title: "404 404_NOT_FOUND_ERROR",
+            title: "404_NOT_FOUND_ERROR",
             message: "The requested resource '/api/unknown' could not be found on the server",
             code: "404_NOT_FOUND_ERROR",
             path: "/api/unknown",

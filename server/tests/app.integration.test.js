@@ -93,7 +93,8 @@ describe("App integration (supertest)", () => {
                 });
                 testApp.use(errorHandlerMiddleware);
                 const res = await request(testApp).get("/boom").set("Accept", "application/json");
-                console.log(JSON.stringify({ status: res.status, body: res.body }));
+                process.stdout.write("TEST_RESULT:" + JSON.stringify({ status: res.status, body: res.body }) + "\\n");
+                setTimeout(() => process.exit(0), 50);
             `;
             const output = execFileSync(process.execPath, ["--input-type=module", "-e", script], {
                 cwd,
@@ -101,7 +102,10 @@ describe("App integration (supertest)", () => {
                 encoding: "utf8",
                 stdio: ["ignore", "pipe", "pipe"],
             });
-            return JSON.parse(output.trim().split(/\r?\n/).pop());
+            const resultLine = output
+                .split(/\r?\n/)
+                .find((line) => line.startsWith("TEST_RESULT:"));
+            return JSON.parse(resultLine.replace("TEST_RESULT:", ""));
         };
 
         const dev = runUnhandled("development");
