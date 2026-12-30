@@ -4,6 +4,7 @@
 import { sendResponse } from "../utils/index.js";
 import { HTTP_STATUS } from "../constants/index.js";
 import { config } from "../config/index.js";
+import { systemLogger } from "../logger/index.js";
 
 /**
  * Handles errors forwarded through Express middleware chains.
@@ -33,6 +34,21 @@ const errorHandlerMiddleware = (error, request, response, next) => {
     const details = isOperational && error.details !== null && error.details !== undefined
         ? error.details
         : undefined;
+
+    const logPayload = {
+        err: error,
+        code,
+        statusCode,
+        path: request.originalUrl,
+        method: request.method,
+        ...(details !== undefined && { details }),
+    };
+
+    if (isOperational && statusCode < 500) {
+        systemLogger.warn(logPayload, error.message || message);
+    } else {
+        systemLogger.error(logPayload, error?.message || message);
+    }
 
     return sendResponse(
         request,

@@ -3,6 +3,7 @@
  */
 import { HTTP_STATUS } from "../constants/index.js";
 import { sendResponse } from "../utils/index.js";
+import { systemLogger } from "../logger/index.js";
 
 /**
  * Responds to requests that did not match any registered route.
@@ -21,6 +22,16 @@ const notFoundMiddleware = (request, response, next) => {
     const message = `The requested resource '${path}' could not be found on the server`;
     const code = "404_NOT_FOUND_ERROR";
     const homeUrl = "/";
+
+    systemLogger.warn(
+        {
+            statusCode,
+            code,
+            path,
+            method,
+        },
+        message
+    );
 
     return sendResponse(request, response, {
         statusCode,
