@@ -4,9 +4,13 @@
  */
 import { app } from "./app.js";
 import { config } from "./config/index.js";
+import { systemLogger } from "./logger/index.js";
 
 const PORT = config.port;
 
-app.listen(PORT, () => {
-    console.log(`Listening on PORT: ${PORT}`);
-});
+const startServer = () => {
+    app.listen(PORT, () => {
+        systemLogger.info(`Listening on PORT: ${PORT}`);
+    })
+}
+startServer();

@@ -13,3 +13,11 @@
 - **Unified `AppError` Hierarchy:** Completed `AppError` base class and 7 operational HTTP subclasses (`400`, `401`, `403`, `404`, `409`, `429`, `500`) carrying `code`, `details`, `statusCode`, and `isOperational`.
 - **Global Error & 404 Middleware:** Wired `notFoundMiddleware` and `errorHandlerMiddleware` into `server/src/app.js` after all routes. Operational errors return `{ success: false, message, code, details? }` with their exact status code; unexpected errors return `500` with stack traces hidden when `NODE_ENV` is not `"development"`.
 - **Documentation & Testing:** Added JSDoc comments across `server/src/`, unit and `supertest` integration tests under `server/tests/` (`node:test` + `node:assert/strict`), and GitHub Actions CI in `.github/workflows/test.yml`.
+
+## Milestone #3 — Structured Logging & Sensitive Data Redaction
+**Date:** December 30, 2026
+
+- **Config & Normalization Enhancements:** Added `stringNormalizer` utility and extended frozen `config` with normalized `logDirectory` (default `"logs"`) and `service` (default `"hometeacher"`) identifiers.
+- **Sensitive Data Redaction:** Defined frozen `SENSITIVE_FIELDS` allow/deny path patterns (`password`, `token`, `apiKey`, `authorization`, `cookie`, PCI/PII fields, and nested `*.body.*` paths) so credentials and secrets are stripped (`remove: true`) before log serialization.
+- **Multi-Stream Rotating Loggers:** Built `systemLogger`, `auditLogger`, and `accessLogger` with `pino` + `pino-roll` daily rotating JSON files (`system/app-info`, `system/app-error`, `audit/app-audit`, `access/app-access`), `pino-pretty` terminal output in development, and silent mode in `test`.
+- **Middleware & Startup Integration:** Replaced `console.log` in `server.js` with `systemLogger.info` and wired `systemLogger.warn` / `systemLogger.error` (with serialized `err` stacks) into `notFoundMiddleware` and `errorHandlerMiddleware`, verified across 53 passing unit and integration tests.
